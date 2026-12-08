@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VibeCheck — 출시 전 1분 체크리스트</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand">
+      <span class="dot" aria-hidden="true"></span>
+      <strong>VibeCheck</strong>
+      <span class="badge">Demo</span>
+    </div>
+    <button type="button" id="logoutBtn" class="btn-ghost" hidden>로그아웃</button>
+  </header>
+
+  <main id="loginView" class="card">
+    <h1>출시 전 1분 체크리스트</h1>
+    <p class="muted">바이브코딩으로 만든 웹/앱을 올리기 전에 핵심 항목을 빠르게 점검하는 데모 앱입니다.</p>
+    <form id="loginForm" class="stack">
+      <label>
+        <span>이메일</span>
+        <input id="email" type="email" value="demo@vibecheck.app" required>
+      </label>
+      <label>
+        <span>비밀번호</span>
+        <input id="password" type="password" value="demo1234" required>
+      </label>
+      <div class="row">
+        <button type="submit" class="btn-primary">테스트 계정으로 로그인</button>
+        <button type="button" id="guestBtn" class="btn-ghost">로그인 없이 바로 체험</button>
+      </div>
+      <p id="loginErr" class="err" role="alert" hidden></p>
+    </form>
+  </main>
+
+  <main id="appView" class="card" hidden>
+    <nav class="tabs" aria-label="메뉴">
+      <button type="button" class="tab is-on" data-tab="check">새 점검 시작</button>
+      <button type="button" class="tab" data-tab="guide">Decoders 연결 가이드</button>
+    </nav>
+    <section id="tabCheck" class="stack">
+      <div class="row-between">
+        <h2>출시 점검 목록</h2>
+        <span id="scoreText" class="score">0 / 4</span>
+      </div>
+      <ul id="checkList" class="list"></ul>
+    </section>
+    <section id="tabGuide" class="stack" hidden>
+      <h2>Decoders 게시물 테스트 팁</h2>
+      <p class="muted">1) 서비스 링크에 이 사이트 주소를 넣고, 2) "로그인이 필요한 웹인가요?" 체크 후 데모 링크(`?demo=1`)·테스트 계정(`demo@vibecheck.app / demo1234`)·처음 눌러볼 메뉴(`새 점검 시작`)를 입력해 보세요.</p>
+      <p class="muted">3) 관리 → 게시물 수정에서 GitHub 저장소 연결 기능도 함께 테스트할 수 있습니다.</p>
+    </section>
+  </main>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
